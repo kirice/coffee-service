@@ -1,0 +1,219 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Кофейня по стандарту — внешние услуги для кофейен&lt;/title&gt;
+  &lt;style&gt;
+    :root {
+      --bg: #faf8f5;
+      --text: #2c2419;
+      --accent: #a0785a;
+      --card-bg: #ffffff;
+      --muted: #776e63;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+    a { color: var(--accent); text-decoration: none; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #3a2a1a 0%, #5c4033 100%);
+      color: #fff;
+      text-align: center;
+      padding: 4rem 1.25rem 3rem;
+    }
+    .hero h1 { font-size: 2.4rem; margin-bottom: .5rem; }
+    .hero p { font-size: 1.15rem; opacity: .85; max-width: 600px; margin: 0 auto; }
+
+    /* Sections */
+    section { padding: 3.5rem 0; }
+    section:nth-child(even) { background: #f0ece6; }
+    section h2 { font-size: 1.75rem; margin-bottom: 1.5rem; color: var(--text); }
+    section p { margin-bottom: 1rem; color: var(--muted); }
+
+    /* Services cards */
+    .services { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .services { grid-template-columns: 1fr 1fr; } }
+    .card { background: var(--card-bg); border-radius: 10px; padding: 1.75rem; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+    .card h3 { font-size: 1.15rem; margin-bottom: .5rem; color: var(--accent); }
+    .card .price { font-size: 1.3rem; font-weight: 700; color: var(--text); margin: .5rem 0; }
+    .card ul { list-style: disc; padding-left: 1.25rem; color: var(--muted); }
+
+    /* Process */
+    .process-steps { display: grid; gap: 1.25rem; counter-reset: step; }
+    .step { background: var(--card-bg); border-radius: 10px; padding: 1.5rem; box-shadow: 0 2px 12px rgba(0,0,0,.05); position: relative; padding-left: 3.5rem; }
+    .step::before { counter-increment: step; content: counter(step); position: absolute; left: 1.25rem; top: 1.5rem; width: 2.2rem; height: 2.2rem; background: var(--accent); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .95rem; }
+
+    /* Recipe card */
+    .recipe { background: var(--card-bg); border-left: 4px solid var(--accent); border-radius: 8px; padding: 1.75rem; }
+    .recipe .badge { display: inline-block; background: #f5e6d3; color: var(--accent); font-size: .8rem; padding: .2rem .6rem; border-radius: 4px; margin-bottom: .75rem; }
+    .recipe h3 { font-size: 1.25rem; margin-bottom: .5rem; }
+    .recipe table { width: 100%; border-collapse: collapse; margin: .75rem 0; }
+    .recipe td { padding: .35rem .5rem; border-bottom: 1px solid #eee; }
+    .recipe .note { font-size: .85rem; color: var(--muted); margin-top: 1rem; font-style: italic; }
+
+    /* Checklist */
+    .checklist { background: var(--card-bg); border-radius: 8px; padding: 1.5rem; }
+    .checklist ol { padding-left: 1.25rem; }
+    .checklist li { margin-bottom: .35rem; color: var(--muted); }
+
+    /* Provider */
+    .provider { text-align: center; }
+    .provider img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem; border: 3px solid var(--accent); }
+
+    /* Contact */
+    .contact { text-align: center; }
+    .contact .placeholder { background: #f5e6d3; color: var(--accent); padding: 1rem 1.5rem; border-radius: 8px; display: inline-block; font-size: 1.05rem; }
+
+    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: .85rem; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;header class="hero"&gt;
+    &lt;div class="container"&gt;
+      &lt;h1&gt;☕ Кофейня по стандарту&lt;/h1&gt;
+      &lt;p&gt;Внешние услуги для независимых кофейных заведений: техкарты, инструкции бариста, рецензирование меню — прозрачные цены, честный подход.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;!-- О поставщике --&gt;
+  &lt;section class="provider"&gt;
+    &lt;div class="container"&gt;
+      &lt;h2&gt;О поставщике услуг&lt;/h2&gt;
+      &lt;div style="max-width:640px; margin:0 auto; text-align:left;"&gt;
+        &lt;p&gt;Услуги оказывает старший бариста с опытом открытия кофейных заведений. На практике знаком с запуском кофеен «с нуля» — от выбора оборудования и отладки эспресс-машины до настройки рабочих процессов барной зоны.&lt;/p&gt;
+        &lt;p&gt;Все материалы готовятся индивидуально под конкретное заведение. Никаких готовых шаблонов «на все случаи» — каждая техкарта и инструкция создаётся с учётом оборудования и ингредиентов, с которыми работает ваш проект.&lt;/p&gt;
+        &lt;p&gt;Результаты, отзывы и контакты партнёров на данном этапе не представлены — проект находится в стадии набора клиентов.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- Услуги --&gt;
+  &lt;section id="services"&gt;
+    &lt;div class="container"&gt;
+      &lt;h2&gt;Услуги и стоимость&lt;/h2&gt;
+      &lt;p&gt;Все цены указаны как стартовые. Точная стоимость определяется после ознакомления с текущими процессами заведения.&lt;/p&gt;
+      &lt;div class="services"&gt;
+        &lt;div class="card"&gt;
+          &lt;h3&gt;📋 Техкарта рецепта&lt;/h3&gt;
+          &lt;div class="price"&gt;от 1 500 ₽ за рецепту&lt;/div&gt;
+          &lt;p&gt;Подробная техническая карта: ингредиенты и веса, объёмы, параметры помола и экстракции, температура воды и чашки, визуальная подача, фото-референс (если применимо), параметры оборудования.&lt;/p&gt;
+          &lt;ul&gt;
+            &lt;li&gt;Формат PDF + печатная версия&lt;/li&gt;
+            &lt;li&gt;Готовность: 3–5 рабочих дней&lt;/li&gt;
+            &lt;li&gt;Одна итерация правок включена&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/div&gt;
+        &lt;div class="card"&gt;
+          &lt;h3&gt;📝 Инструкции бариста и чек-листы&lt;/h3&gt;
+          &lt;div class="price"&gt;от 1 500 ₽ за позицию&lt;/div&gt;
+          &lt;p&gt;Пошаговые инструкции по приготовлению напитка или обслуживанию станции, а также чек-листы для открытия и закрытия смены, еженедельной чистки оборудования и планового ТО.&lt;/p&gt;
+          &lt;ul&gt;
+            &lt;li&gt;Формат PDF, опционально — наклейка для станции&lt;/li&gt;
+            &lt;li&gt;Готовность: 3–5 рабочих дней&lt;/li&gt;
+            &lt;li&gt;Одна итерация правок включена&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/div&gt;
+        &lt;div class="card"&gt;
+          &lt;h3&gt;🧐 Рецензирование меню (до 10 позиций)&lt;/h3&gt;
+          &lt;div class="price"&gt;1 000 ₽ за пакет&lt;/div&gt;
+          &lt;p&gt;Проверка текущего меню на сбалансированность, логику ценообразования, дублирование, соответствие текущему оборудованию и доступным ингредиентам. Финальный документ — таблица с комментариями и рекомендациями.&lt;/p&gt;
+          &lt;ul&gt;
+            &lt;li&gt;Максимум 10 позиций в одном пакете&lt;/li&gt;
+            &lt;li&gt;Готовность: 2–3 рабочих дня&lt;/li&gt;
+            &lt;li&gt;Одна итерация правок включена&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- Процесс --&gt;
+  &lt;section id="process"&gt;
+    &lt;div class="container"&gt;
+      &lt;h2&gt;Как проходит работа&lt;/h2&gt;
+      &lt;div class="process-steps"&gt;
+        &lt;div class="step"&gt;
+          &lt;strong&gt;Заявка и знакомство.&lt;/strong&gt; Вы описываете ваши процессы, оборудование и задачи. Мы уточняем детали и согласовываем объём работ.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="step"&gt;
+          &lt;strong&gt;Сбор данных на месте или дистанционно.&lt;/strong&gt; По запросу выезжаем в заведение, делаем замеры, пробуем текущие напитки, фотографируем процесс.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="step"&gt;
+          &lt;strong&gt;Подготовка материалов.&lt;/strong&gt; Создаём техкарты, инструкции и чек-листы. Все документы проходят внутреннюю проверку.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="step"&gt;
+          &lt;strong&gt;Согласование и правки.&lt;/strong&gt; Предоставляем черновики. В стоимость включена одна итерация правок. Далее — по договорённости.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="step"&gt;
+          &lt;strong&gt;Передача файлов.&lt;/strong&gt; Передаём готовые PDF-файлы. При необходимости помогаем с распечаткой и оформлением.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- Образец техкарты --&gt;
+  &lt;section id="sample"&gt;
+    &lt;div class="container"&gt;
+      &lt;h2&gt;Образец техкарты: Эспрессо-тоник&lt;/h2&gt;
+      &lt;p&gt;Ниже — иллюстративный черновик. Перед внедрением в заведении рецептура должна быть протестирована на оборудовании и с ингредиентами конкретного заведения.&lt;/p&gt;
+      &lt;div class="recipe"&gt;
+        &lt;span class="badge&quot;&gt;📌 Иллюстративный черновик&lt;/span&gt;
+        &lt;h3&gt;Эспрессо-тоник&lt;/h3&gt;
+        &lt;p&gt;Лёгкий газированный напиток на основе эспрессо и тоника.&lt;/p&gt;
+        &lt;table&gt;
+          &lt;tr&gt;&lt;td&gt;Эспрессо (double)&lt;/td&gt;&lt;td&gt;60 мл&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;td&gt;Тоник (безалкогольный)&lt;/td&gt;&lt;td&gt;180 мл&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;td&gt;Лёд (кубики)&lt;/td&gt;&lt;td&gt;150–180 г&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;td&gt;Цедра апельсина (для подачи)&lt;/td&gt;&lt;td&gt;1 полоска&lt;/td&gt;&lt;/tr&gt;
+          &lt;/table&gt;
+          &lt;p&gt;&lt;strong&gt;Подача:&lt;/strong&gt; В стакан 350 мл насыпать лёд, влить тоник, медленно добавить эспрессо по лезвию ножа или ложке. Украсить цедрой.&lt;/p&gt;
+          &lt;p class="note"&gt;⚠️ Данная рецептура является иллюстративным черновиком. Перед использованием на конкретном объекте её необходимо протестировать на местном оборудовании (кофемолка, эспрессо-машина), с местными ингредиентами (марка тоника, сорт кофе) и скорректировать пропорции под стандарт заведения.&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- Образец чек-листа --&gt;
+  &lt;section id="checklist"&gt;
+    &lt;div class="container"&gt;
+      &lt;h2&gt;Образец: Чек-лист открытия смены&lt;/h2&gt;
+      &lt;div class="checklist"&gt;
+        &lt;p&gt;Типичный чек-лист для барной зоны при открытии кофейни (может корректироваться под конкретное заведение):&lt;/p&gt;
+        &lt;ol&gt;
+          &lt;li&gt;Включить эспрессо-машину и кофемолку (за 30 мин до открытия).&lt;/li&gt;
+          &lt;li&gt;Провести внешнюю промывку групп (clean group head).&lt;/li&gt;
+          &lt;li&gt;Сделать тестовые выливы для контроля стабильности экстракции.&lt;/li&gt;
+          &lt;li&gt;Проверить температуру портафильтров и чашек.&lt;/li&gt;
+          &lt;li&gt;Наполнить контейнеры для молока и альтернативного молока холодильными камеры.&lt;/li&gt;
+          &lt;li&gt;Подготовить стаканчики, крышки и пакеты.&lt;/li&gt;
+          &lt;li&gt;Проверить наличие льда в морозильной камере льда (при наличии).&lt;/li&gt;
+          &lt;li&gt;Протереть стойку, рабочее место, витрину.&lt;/li&gt;
+          &lt;li&gt;Включить музыку и проверить освещение.&lt;/li&gt;
+          &lt;li&gt;Проверить кассовую систему и терминал оплаты.&lt;/li&gt;
+          &lt;li&gt;Подготовить чистую сменную одежду и провести brief с командой.&lt;/li&gt;
+        &lt;/ol&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- Контакты --&gt;
+  &lt;section class="contact"&gt;
+    &lt;div class="container"&gt;
+      &lt;h2&gt;Контакты&lt;/h2&gt;
+      &lt;p&gt;Контакт для связи будет добавлен&lt;/p&gt;
+      &lt;div class="placeholder"&gt;📩 Контакт для связи будет добавлен&lt;/div&gt;
+      &lt;p style="margin-top:1rem"&gt;Напишите, если у вас есть вопросы или вы хотите обсудить ваш проект.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;footer&gt;
+    &lt;div class="container"&gt;
+      &lt;p&gt;© 2026 Кофейня по стандарту. Внешние услуги для независимых кофейных заведений.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
