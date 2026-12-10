@@ -1,219 +1,101 @@
-&lt;!DOCTYPE html&gt;
-&lt;html lang="ru"&gt;
-&lt;head&gt;
-  &lt;meta charset="UTF-8"&gt;
-  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-  &lt;title&gt;Кофейня по стандарту — внешние услуги для кофейен&lt;/title&gt;
-  &lt;style&gt;
-    :root {
-      --bg: #faf8f5;
-      --text: #2c2419;
-      --accent: #a0785a;
-      --card-bg: #ffffff;
-      --muted: #776e63;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
-    a { color: var(--accent); text-decoration: none; }
-    .container { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
-
-    /* Hero */
-    .hero {
-      background: linear-gradient(135deg, #3a2a1a 0%, #5c4033 100%);
-      color: #fff;
-      text-align: center;
-      padding: 4rem 1.25rem 3rem;
-    }
-    .hero h1 { font-size: 2.4rem; margin-bottom: .5rem; }
-    .hero p { font-size: 1.15rem; opacity: .85; max-width: 600px; margin: 0 auto; }
-
-    /* Sections */
-    section { padding: 3.5rem 0; }
-    section:nth-child(even) { background: #f0ece6; }
-    section h2 { font-size: 1.75rem; margin-bottom: 1.5rem; color: var(--text); }
-    section p { margin-bottom: 1rem; color: var(--muted); }
-
-    /* Services cards */
-    .services { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }
-    @media (min-width: 640px) { .services { grid-template-columns: 1fr 1fr; } }
-    .card { background: var(--card-bg); border-radius: 10px; padding: 1.75rem; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
-    .card h3 { font-size: 1.15rem; margin-bottom: .5rem; color: var(--accent); }
-    .card .price { font-size: 1.3rem; font-weight: 700; color: var(--text); margin: .5rem 0; }
-    .card ul { list-style: disc; padding-left: 1.25rem; color: var(--muted); }
-
-    /* Process */
-    .process-steps { display: grid; gap: 1.25rem; counter-reset: step; }
-    .step { background: var(--card-bg); border-radius: 10px; padding: 1.5rem; box-shadow: 0 2px 12px rgba(0,0,0,.05); position: relative; padding-left: 3.5rem; }
-    .step::before { counter-increment: step; content: counter(step); position: absolute; left: 1.25rem; top: 1.5rem; width: 2.2rem; height: 2.2rem; background: var(--accent); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .95rem; }
-
-    /* Recipe card */
-    .recipe { background: var(--card-bg); border-left: 4px solid var(--accent); border-radius: 8px; padding: 1.75rem; }
-    .recipe .badge { display: inline-block; background: #f5e6d3; color: var(--accent); font-size: .8rem; padding: .2rem .6rem; border-radius: 4px; margin-bottom: .75rem; }
-    .recipe h3 { font-size: 1.25rem; margin-bottom: .5rem; }
-    .recipe table { width: 100%; border-collapse: collapse; margin: .75rem 0; }
-    .recipe td { padding: .35rem .5rem; border-bottom: 1px solid #eee; }
-    .recipe .note { font-size: .85rem; color: var(--muted); margin-top: 1rem; font-style: italic; }
-
-    /* Checklist */
-    .checklist { background: var(--card-bg); border-radius: 8px; padding: 1.5rem; }
-    .checklist ol { padding-left: 1.25rem; }
-    .checklist li { margin-bottom: .35rem; color: var(--muted); }
-
-    /* Provider */
-    .provider { text-align: center; }
-    .provider img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem; border: 3px solid var(--accent); }
-
-    /* Contact */
-    .contact { text-align: center; }
-    .contact .placeholder { background: #f5e6d3; color: var(--accent); padding: 1rem 1.5rem; border-radius: 8px; display: inline-block; font-size: 1.05rem; }
-
-    footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: .85rem; }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-
-  &lt;header class="hero"&gt;
-    &lt;div class="container"&gt;
-      &lt;h1&gt;☕ Кофейня по стандарту&lt;/h1&gt;
-      &lt;p&gt;Внешние услуги для независимых кофейных заведений: техкарты, инструкции бариста, рецензирование меню — прозрачные цены, честный подход.&lt;/p&gt;
-    &lt;/div&gt;
-  &lt;/header&gt;
-
-  &lt;!-- О поставщике --&gt;
-  &lt;section class="provider"&gt;
-    &lt;div class="container"&gt;
-      &lt;h2&gt;О поставщике услуг&lt;/h2&gt;
-      &lt;div style="max-width:640px; margin:0 auto; text-align:left;"&gt;
-        &lt;p&gt;Услуги оказывает старший бариста с опытом открытия кофейных заведений. На практике знаком с запуском кофеен «с нуля» — от выбора оборудования и отладки эспресс-машины до настройки рабочих процессов барной зоны.&lt;/p&gt;
-        &lt;p&gt;Все материалы готовятся индивидуально под конкретное заведение. Никаких готовых шаблонов «на все случаи» — каждая техкарта и инструкция создаётся с учётом оборудования и ингредиентов, с которыми работает ваш проект.&lt;/p&gt;
-        &lt;p&gt;Результаты, отзывы и контакты партнёров на данном этапе не представлены — проект находится в стадии набора клиентов.&lt;/p&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-  &lt;/section&gt;
-
-  &lt;!-- Услуги --&gt;
-  &lt;section id="services"&gt;
-    &lt;div class="container"&gt;
-      &lt;h2&gt;Услуги и стоимость&lt;/h2&gt;
-      &lt;p&gt;Все цены указаны как стартовые. Точная стоимость определяется после ознакомления с текущими процессами заведения.&lt;/p&gt;
-      &lt;div class="services"&gt;
-        &lt;div class="card"&gt;
-          &lt;h3&gt;📋 Техкарта рецепта&lt;/h3&gt;
-          &lt;div class="price"&gt;от 1 500 ₽ за рецепту&lt;/div&gt;
-          &lt;p&gt;Подробная техническая карта: ингредиенты и веса, объёмы, параметры помола и экстракции, температура воды и чашки, визуальная подача, фото-референс (если применимо), параметры оборудования.&lt;/p&gt;
-          &lt;ul&gt;
-            &lt;li&gt;Формат PDF + печатная версия&lt;/li&gt;
-            &lt;li&gt;Готовность: 3–5 рабочих дней&lt;/li&gt;
-            &lt;li&gt;Одна итерация правок включена&lt;/li&gt;
-          &lt;/ul&gt;
-        &lt;/div&gt;
-        &lt;div class="card"&gt;
-          &lt;h3&gt;📝 Инструкции бариста и чек-листы&lt;/h3&gt;
-          &lt;div class="price"&gt;от 1 500 ₽ за позицию&lt;/div&gt;
-          &lt;p&gt;Пошаговые инструкции по приготовлению напитка или обслуживанию станции, а также чек-листы для открытия и закрытия смены, еженедельной чистки оборудования и планового ТО.&lt;/p&gt;
-          &lt;ul&gt;
-            &lt;li&gt;Формат PDF, опционально — наклейка для станции&lt;/li&gt;
-            &lt;li&gt;Готовность: 3–5 рабочих дней&lt;/li&gt;
-            &lt;li&gt;Одна итерация правок включена&lt;/li&gt;
-          &lt;/ul&gt;
-        &lt;/div&gt;
-        &lt;div class="card"&gt;
-          &lt;h3&gt;🧐 Рецензирование меню (до 10 позиций)&lt;/h3&gt;
-          &lt;div class="price"&gt;1 000 ₽ за пакет&lt;/div&gt;
-          &lt;p&gt;Проверка текущего меню на сбалансированность, логику ценообразования, дублирование, соответствие текущему оборудованию и доступным ингредиентам. Финальный документ — таблица с комментариями и рекомендациями.&lt;/p&gt;
-          &lt;ul&gt;
-            &lt;li&gt;Максимум 10 позиций в одном пакете&lt;/li&gt;
-            &lt;li&gt;Готовность: 2–3 рабочих дня&lt;/li&gt;
-            &lt;li&gt;Одна итерация правок включена&lt;/li&gt;
-          &lt;/ul&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-  &lt;/section&gt;
-
-  &lt;!-- Процесс --&gt;
-  &lt;section id="process"&gt;
-    &lt;div class="container"&gt;
-      &lt;h2&gt;Как проходит работа&lt;/h2&gt;
-      &lt;div class="process-steps"&gt;
-        &lt;div class="step"&gt;
-          &lt;strong&gt;Заявка и знакомство.&lt;/strong&gt; Вы описываете ваши процессы, оборудование и задачи. Мы уточняем детали и согласовываем объём работ.&lt;/p&gt;
-        &lt;/div&gt;
-        &lt;div class="step"&gt;
-          &lt;strong&gt;Сбор данных на месте или дистанционно.&lt;/strong&gt; По запросу выезжаем в заведение, делаем замеры, пробуем текущие напитки, фотографируем процесс.&lt;/p&gt;
-        &lt;/div&gt;
-        &lt;div class="step"&gt;
-          &lt;strong&gt;Подготовка материалов.&lt;/strong&gt; Создаём техкарты, инструкции и чек-листы. Все документы проходят внутреннюю проверку.&lt;/p&gt;
-        &lt;/div&gt;
-        &lt;div class="step"&gt;
-          &lt;strong&gt;Согласование и правки.&lt;/strong&gt; Предоставляем черновики. В стоимость включена одна итерация правок. Далее — по договорённости.&lt;/p&gt;
-        &lt;/div&gt;
-        &lt;div class="step"&gt;
-          &lt;strong&gt;Передача файлов.&lt;/strong&gt; Передаём готовые PDF-файлы. При необходимости помогаем с распечаткой и оформлением.&lt;/p&gt;
-        &lt;/div&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-  &lt;/section&gt;
-
-  &lt;!-- Образец техкарты --&gt;
-  &lt;section id="sample"&gt;
-    &lt;div class="container"&gt;
-      &lt;h2&gt;Образец техкарты: Эспрессо-тоник&lt;/h2&gt;
-      &lt;p&gt;Ниже — иллюстративный черновик. Перед внедрением в заведении рецептура должна быть протестирована на оборудовании и с ингредиентами конкретного заведения.&lt;/p&gt;
-      &lt;div class="recipe"&gt;
-        &lt;span class="badge&quot;&gt;📌 Иллюстративный черновик&lt;/span&gt;
-        &lt;h3&gt;Эспрессо-тоник&lt;/h3&gt;
-        &lt;p&gt;Лёгкий газированный напиток на основе эспрессо и тоника.&lt;/p&gt;
-        &lt;table&gt;
-          &lt;tr&gt;&lt;td&gt;Эспрессо (double)&lt;/td&gt;&lt;td&gt;60 мл&lt;/td&gt;&lt;/tr&gt;
-          &lt;tr&gt;&lt;td&gt;Тоник (безалкогольный)&lt;/td&gt;&lt;td&gt;180 мл&lt;/td&gt;&lt;/tr&gt;
-          &lt;tr&gt;&lt;td&gt;Лёд (кубики)&lt;/td&gt;&lt;td&gt;150–180 г&lt;/td&gt;&lt;/tr&gt;
-          &lt;tr&gt;&lt;td&gt;Цедра апельсина (для подачи)&lt;/td&gt;&lt;td&gt;1 полоска&lt;/td&gt;&lt;/tr&gt;
-          &lt;/table&gt;
-          &lt;p&gt;&lt;strong&gt;Подача:&lt;/strong&gt; В стакан 350 мл насыпать лёд, влить тоник, медленно добавить эспрессо по лезвию ножа или ложке. Украсить цедрой.&lt;/p&gt;
-          &lt;p class="note"&gt;⚠️ Данная рецептура является иллюстративным черновиком. Перед использованием на конкретном объекте её необходимо протестировать на местном оборудовании (кофемолка, эспрессо-машина), с местными ингредиентами (марка тоника, сорт кофе) и скорректировать пропорции под стандарт заведения.&lt;/p&gt;
-        &lt;/div&gt;
-    &lt;/div&gt;
-  &lt;/section&gt;
-
-  &lt;!-- Образец чек-листа --&gt;
-  &lt;section id="checklist"&gt;
-    &lt;div class="container"&gt;
-      &lt;h2&gt;Образец: Чек-лист открытия смены&lt;/h2&gt;
-      &lt;div class="checklist"&gt;
-        &lt;p&gt;Типичный чек-лист для барной зоны при открытии кофейни (может корректироваться под конкретное заведение):&lt;/p&gt;
-        &lt;ol&gt;
-          &lt;li&gt;Включить эспрессо-машину и кофемолку (за 30 мин до открытия).&lt;/li&gt;
-          &lt;li&gt;Провести внешнюю промывку групп (clean group head).&lt;/li&gt;
-          &lt;li&gt;Сделать тестовые выливы для контроля стабильности экстракции.&lt;/li&gt;
-          &lt;li&gt;Проверить температуру портафильтров и чашек.&lt;/li&gt;
-          &lt;li&gt;Наполнить контейнеры для молока и альтернативного молока холодильными камеры.&lt;/li&gt;
-          &lt;li&gt;Подготовить стаканчики, крышки и пакеты.&lt;/li&gt;
-          &lt;li&gt;Проверить наличие льда в морозильной камере льда (при наличии).&lt;/li&gt;
-          &lt;li&gt;Протереть стойку, рабочее место, витрину.&lt;/li&gt;
-          &lt;li&gt;Включить музыку и проверить освещение.&lt;/li&gt;
-          &lt;li&gt;Проверить кассовую систему и терминал оплаты.&lt;/li&gt;
-          &lt;li&gt;Подготовить чистую сменную одежду и провести brief с командой.&lt;/li&gt;
-        &lt;/ol&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-  &lt;/section&gt;
-
-  &lt;!-- Контакты --&gt;
-  &lt;section class="contact"&gt;
-    &lt;div class="container"&gt;
-      &lt;h2&gt;Контакты&lt;/h2&gt;
-      &lt;p&gt;Контакт для связи будет добавлен&lt;/p&gt;
-      &lt;div class="placeholder"&gt;📩 Контакт для связи будет добавлен&lt;/div&gt;
-      &lt;p style="margin-top:1rem"&gt;Напишите, если у вас есть вопросы или вы хотите обсудить ваш проект.&lt;/p&gt;
-    &lt;/div&gt;
-  &lt;/section&gt;
-
-  &lt;footer&gt;
-    &lt;div class="container"&gt;
-      &lt;p&gt;© 2026 Кофейня по стандарту. Внешние услуги для независимых кофейных заведений.&lt;/p&gt;
-    &lt;/div&gt;
-  &lt;/footer&gt;
-
-&lt;/body&gt;
-&lt;/html&gt;
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17251f">
+  <meta name="description" content="Техкарты напитков, стандарты работы бариста и чек-листы для независимых кофеен. Практичные материалы под оборудование и процессы вашего заведения.">
+  <title>Кофейня по стандарту — стандарты и техкарты для кофеен</title>
+  <style>
+    :root{color-scheme:light;--ink:#17251f;--muted:#66736b;--paper:#f5f3ed;--white:#fffefa;--green:#294c3b;--lime:#d8e6a8;--line:#e4e3d9;--orange:#c77a45;--max:1160px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 44px));margin-inline:auto}
+    .topbar{position:sticky;top:0;z-index:10;background:rgba(245,243,237,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;letter-spacing:-.03em}.brand-mark{display:grid;place-items:center;width:36px;height:36px;background:var(--green);color:var(--lime);border-radius:12px;font-size:19px}.navlinks{display:flex;align-items:center;gap:25px}.navlinks a{text-decoration:none;color:var(--muted);font-size:14px;font-weight:650}.navlinks a:hover{color:var(--green)}.nav-cta,.button{display:inline-flex;justify-content:center;align-items:center;gap:9px;padding:12px 19px;border-radius:999px;background:var(--green);color:white;text-decoration:none;border:1px solid var(--green);font-weight:750;cursor:pointer;transition:transform .18s,background .18s}.nav-cta:hover,.button:hover{background:#1d382b;transform:translateY(-1px)}.button.secondary{background:transparent;color:var(--green)}.button.secondary:hover{background:#e8ebdf}
+    .hero{position:relative;overflow:hidden;background:var(--ink);color:#fff;padding:92px 0 84px}.hero:after{content:"";position:absolute;width:570px;height:570px;border:1px solid rgba(216,230,168,.17);border-radius:50%;right:-140px;top:-210px;box-shadow:0 0 0 48px rgba(216,230,168,.035),0 0 0 100px rgba(216,230,168,.025)}.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:56px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--lime);font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.eyebrow:before{content:"";width:24px;height:1px;background:var(--lime)}h1,h2,h3,p{margin-top:0}h1{max-width:720px;margin:20px 0;font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-.065em}h1 em{font-style:normal;color:var(--lime)}.hero-copy{max-width:590px;color:#c5cec7;font-size:18px}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.hero .button{background:var(--lime);border-color:var(--lime);color:var(--ink)}.hero .button.secondary{background:transparent;color:white;border-color:#68766d}.hero-note{margin-top:24px;color:#aab7ae;font-size:13px}.visual{position:relative;min-height:360px;display:grid;place-items:center}.coffee-orbit{width:min(330px,80vw);aspect-ratio:1;border:1px solid rgba(216,230,168,.3);border-radius:50%;display:grid;place-items:center;position:relative}.coffee-orbit:before,.coffee-orbit:after{content:"";position:absolute;border:1px solid rgba(216,230,168,.2);border-radius:50%}.coffee-orbit:before{inset:28px}.coffee-orbit:after{inset:58px}.cup{width:160px;height:160px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#b77a4f 0 29%,#e7c39a 30% 34%,#f3ead9 35% 57%,#d1d9c4 58% 100%);box-shadow:0 22px 65px #0008;z-index:1;display:grid;place-items:center;color:#67432e;font-size:30px}.float-tag{position:absolute;background:#f6f3e8;color:var(--ink);border-radius:12px;padding:10px 14px;font-size:12px;font-weight:800;box-shadow:0 10px 30px #0003}.tag-one{top:45px;right:0}.tag-two{bottom:42px;left:-5px}
+    .trust{background:#e8ebdf;border-bottom:1px solid var(--line)}.trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding:22px 0}.trust-item{display:flex;align-items:center;gap:12px;color:#46564b;font-size:13px;font-weight:700}.trust-icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#d7dfca;color:var(--green);font-size:16px}
+    section{padding:86px 0}.section-head{max-width:700px;margin-bottom:38px}.kicker{color:var(--orange);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:850}.section-head h2{font-size:clamp(32px,4vw,48px);line-height:1.12;letter-spacing:-.05em;margin:12px 0}.section-head p{color:var(--muted);font-size:17px;margin-bottom:0}.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.service{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:27px;display:flex;flex-direction:column;min-height:330px}.service-num{color:var(--orange);font-size:12px;font-weight:850;letter-spacing:.12em}.service h3{font-size:22px;line-height:1.2;letter-spacing:-.03em;margin:23px 0 12px}.service p{color:var(--muted);font-size:14px}.service ul{padding-left:18px;margin:3px 0 22px;color:#536057;font-size:14px}.service li{padding:3px 0}.price{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:20px;font-weight:850}.price small{font-size:12px;color:var(--muted);font-weight:600}
+    .dark-section{background:#e9e9df}.two-col{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:start}.steps{display:grid;gap:12px}.step{display:grid;grid-template-columns:46px 1fr;gap:17px;padding:20px;background:var(--white);border:1px solid var(--line);border-radius:16px}.step-no{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:var(--lime);font-weight:850}.step h3{font-size:17px;margin:2px 0 4px}.step p{margin:0;color:var(--muted);font-size:14px}
+    .samples{display:grid;grid-template-columns:1fr 1fr;gap:18px}.sample{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:28px}.sample-label{font-size:11px;color:var(--orange);font-weight:850;letter-spacing:.12em;text-transform:uppercase}.sample h3{font-size:23px;letter-spacing:-.03em;margin:10px 0}.sample p{color:var(--muted);font-size:14px}.recipe-table{width:100%;border-collapse:collapse;margin:20px 0}.recipe-table td{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.recipe-table td:last-child{text-align:right;font-weight:800}.notice{padding:12px 14px;background:#f2eee2;border-radius:10px;color:#72634f;font-size:12px;line-height:1.5}.checklist{list-style:none;padding:0;margin:20px 0}.checklist li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.checklist li:before{content:"✓";color:var(--green);font-weight:900}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.about-card{background:var(--green);color:white;padding:36px;border-radius:22px;position:relative;overflow:hidden}.about-card:after{content:"☕";position:absolute;right:20px;bottom:-45px;font-size:170px;color:#ffffff0d}.about-card h3{font-size:25px;line-height:1.2;max-width:360px;letter-spacing:-.04em}.about-card p{color:#d0d9d1;font-size:14px;max-width:410px}.about-copy p{color:var(--muted)}.principles{display:grid;gap:12px;margin-top:24px}.principle{display:flex;gap:12px;align-items:flex-start}.principle b{display:block;font-size:14px}.principle span{display:block;color:var(--muted);font-size:13px}
+    .faq{display:grid;grid-template-columns:.7fr 1.3fr;gap:60px}.faq-list{display:grid;gap:10px}.faq details{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:17px 20px}.faq summary{font-weight:750;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:15px}.faq summary:after{content:"+";color:var(--orange);font-size:20px;line-height:1}.faq details[open] summary:after{content:"−"}.faq details p{margin:12px 0 0;color:var(--muted);font-size:14px}
+    .contact{background:var(--ink);color:white;padding:76px 0}.contact-inner{display:flex;align-items:center;justify-content:space-between;gap:40px}.contact h2{font-size:clamp(32px,4vw,48px);letter-spacing:-.05em;line-height:1.1;margin:10px 0}.contact p{color:#b9c5bc;max-width:600px;margin:0}.contact .button{flex-shrink:0}.contact .button.secondary{color:white;border-color:#718078}.contact-note{font-size:12px!important;margin-top:13px!important}.footer{padding:25px 0;color:var(--muted);font-size:12px}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    :focus-visible{outline:3px solid var(--orange);outline-offset:3px}::selection{background:var(--lime);color:var(--ink)}
+    @media(max-width:850px){.hero-grid{grid-template-columns:1fr .75fr;gap:20px}.visual{min-height:280px}.coffee-orbit{width:260px}.cup{width:130px;height:130px}.services-grid{grid-template-columns:1fr 1fr}.service:last-child{grid-column:span 2;min-height:260px}.two-col{grid-template-columns:1fr;gap:28px}.faq{grid-template-columns:1fr;gap:20px}.about-grid{gap:25px}}
+    @media(max-width:620px){.wrap{width:min(100% - 32px,var(--max))}.nav{min-height:62px}.navlinks{display:none}.nav-cta{padding:9px 13px;font-size:13px}.hero{padding:65px 0 54px}.hero-grid{grid-template-columns:1fr}.hero-copy{font-size:16px}.visual{min-height:235px;margin-top:10px}.coffee-orbit{width:220px}.cup{width:112px;height:112px}.tag-one{right:4px;top:20px}.tag-two{left:2px;bottom:15px}.trust-row{grid-template-columns:1fr;gap:12px;padding:17px 0}.trust-item{font-size:12px}section{padding:62px 0}.section-head{margin-bottom:26px}.services-grid{grid-template-columns:1fr}.service,.service:last-child{grid-column:auto;min-height:0;padding:23px}.service h3{margin-top:14px}.samples{grid-template-columns:1fr}.sample{padding:22px}.about-grid{grid-template-columns:1fr}.about-card{padding:27px}.contact{padding:58px 0}.contact-inner{align-items:flex-start;flex-direction:column}.contact .button{width:100%}.footer-row{flex-direction:column;gap:5px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link" style="position:absolute;left:-9999px;top:auto">Перейти к содержанию</a>
+  <div class="topbar"><div class="wrap nav">
+    <a class="brand" href="#" aria-label="Кофейня по стандарту — на главную"><span class="brand-mark">К</span><span>Кофейня по стандарту</span></a>
+    <nav class="navlinks" aria-label="Основная навигация"><a href="#services">Услуги</a><a href="#process">Как работаем</a><a href="#samples">Примеры</a><a href="#about">О специалисте</a></nav>
+    <a class="nav-cta" href="#contact">Обсудить задачу <span aria-hidden="true">↗</span></a>
+  </div></div>
+  <header class="hero"><div class="wrap hero-grid">
+    <div><div class="eyebrow">Практика вместо хаоса</div>
+      <h1>Чтобы каждая чашка была <em>стабильной.</em></h1>
+      <p class="hero-copy">Помогаю независимым кофейням навести порядок за баром: оформляю техкарты, рабочие инструкции и чек-листы под ваше оборудование, меню и команду.</p>
+      <div class="hero-actions"><a class="button" href="#services">Посмотреть услуги <span aria-hidden="true">↓</span></a><a class="button secondary" href="#samples">Посмотреть примеры</a></div>
+      <p class="hero-note">Удалённая работа · Понятный состав работ · Без выдуманных кейсов и обещаний</p>
+    </div>
+    <div class="visual" aria-hidden="true"><div class="coffee-orbit"><div class="cup">☕</div><span class="float-tag tag-one">Рецептура · Стандарт</span><span class="float-tag tag-two">Команда · Стабильность</span></div></div>
+  </div></header>
+  <main id="main">
+    <div class="trust"><div class="wrap trust-row">
+      <div class="trust-item"><span class="trust-icon">✓</span>Материалы под процессы конкретной кофейни</div>
+      <div class="trust-item"><span class="trust-icon">↗</span>Понятные сроки и стоимость до начала</div>
+      <div class="trust-item"><span class="trust-icon">⌁</span>Одна итерация правок включена</div>
+    </div></div>
+    <section id="services"><div class="wrap">
+      <div class="section-head"><div class="kicker">Чем могу помочь</div><h2>Рабочие материалы, которыми действительно пользуются</h2><p>Не просто красиво оформленный файл. Документы должны помогать бариста работать одинаково и сокращать количество вопросов в смене.</p></div>
+      <div class="services-grid">
+        <article class="service"><div class="service-num">01 / РЕЦЕПТУРА</div><h3>Технологические карты</h3><p>Фиксируем рецепт так, чтобы напиток можно было повторить независимо от того, кто стоит за стойкой.</p><ul><li>Ингредиенты, граммовки и выход</li><li>Порядок приготовления и подача</li><li>Параметры оборудования и контрольные точки</li><li>PDF для печати и цифрового использования</li></ul><div class="price">от 1 500 ₽ <small>/ за одну карту</small></div></article>
+        <article class="service"><div class="service-num">02 / КОМАНДА</div><h3>Инструкции и чек-листы</h3><p>Понятные последовательности действий для открытия, закрытия и ежедневной работы барной зоны.</p><ul><li>Открытие и закрытие смены</li><li>Уход и очистка оборудования</li><li>Стандарты приготовления напитков</li><li>PDF, удобный для телефона и печати</li></ul><div class="price">от 1 500 ₽ <small>/ за документ</small></div></article>
+        <article class="service"><div class="service-num">03 / МЕНЮ</div><h3>Разбор меню кофейни</h3><p>Взгляд со стороны на логику меню, сложность приготовления и согласованность позиций.</p><ul><li>До 10 позиций за один разбор</li><li>Поиск дублей и сложных процессов</li><li>Комментарии по рецептурам и выдаче</li><li>Таблица замечаний и рекомендаций</li></ul><div class="price">1 000 ₽ <small>/ до 10 позиций</small></div></article>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin:18px 0 0">Цены стартовые. Итоговая стоимость и объём работ согласуются до начала — после знакомства с задачей.</p>
+    </div></section>
+    <section class="dark-section" id="process"><div class="wrap two-col">
+      <div class="section-head"><div class="kicker">Без сюрпризов</div><h2>Пять понятных шагов</h2><p>Сначала разбираемся в задаче, затем фиксируем объём и только после согласования приступаем к работе.</p></div>
+      <div class="steps">
+        <article class="step"><div class="step-no">1</div><div><h3>Обсуждаем задачу</h3><p>Вы описываете кофейню, меню, оборудование и то, что хотите улучшить.</p></div></article>
+        <article class="step"><div class="step-no">2</div><div><h3>Собираем исходные данные</h3><p>Уточняем рецептуры, ингредиенты, ограничения и текущий порядок работы.</p></div></article>
+        <article class="step"><div class="step-no">3</div><div><h3>Готовлю материалы</h3><p>Собираю документ с понятной структурой и проверяю логику по предоставленным данным.</p></div></article>
+        <article class="step"><div class="step-no">4</div><div><h3>Согласуем и правим</h3><p>Вы проверяете черновик. Одна итерация правок входит в стоимость.</p></div></article>
+        <article class="step"><div class="step-no">5</div><div><h3>Передаю результат</h3><p>Вы получаете готовые файлы и можете внедрять их в работу команды.</p></div></article>
+      </div>
+    </div></section>
+    <section id="samples"><div class="wrap">
+      <div class="section-head"><div class="kicker">Посмотрите формат</div><h2>Примеры рабочих материалов</h2><p>Это демонстрационные образцы структуры, а не кейсы выполненных заказов. Рецептуру необходимо проверять на конкретном оборудовании и ингредиентах.</p></div>
+      <div class="samples">
+        <article class="sample"><div class="sample-label">Образец · Техкарта</div><h3>Эспрессо-тоник</h3><p>Пример структуры рецепта. Пропорции ниже приведены для демонстрации оформления и не являются универсальным стандартом.</p>
+          <table class="recipe-table"><tbody><tr><td>Эспрессо, двойная порция</td><td>около 40–60 мл</td></tr><tr><td>Тоник</td><td>150–180 мл</td></tr><tr><td>Лёд</td><td>по объёму стакана</td></tr><tr><td>Цедра цитруса</td><td>для подачи</td></tr></tbody></table>
+          <div class="notice">Перед внедрением нужно проверить вкус, объём, лёд, последовательность сборки и совместимость с вашим стаканом.</div>
+        </article>
+        <article class="sample"><div class="sample-label">Образец · Чек-лист</div><h3>Открытие барной станции</h3><p>Короткий фрагмент списка. Полная версия адаптируется под график запуска и оборудование кофейни.</p>
+          <ul class="checklist"><li>Проверить запуск кофемашины и кофемолки</li><li>Проверить чистоту групп и холдеров</li><li>Сделать контрольный пролив эспрессо</li><li>Проверить молоко и температурный режим хранения</li><li>Подготовить посуду, расходники и лёд</li><li>Проверить кассу и готовность рабочей зоны</li></ul>
+          <div class="notice">Чек-лист не заменяет инструкции производителя оборудования и правила пищевой безопасности.</div>
+        </article>
+      </div>
+    </div></section>
+    <section id="about" class="dark-section"><div class="wrap about-grid">
+      <div class="about-card"><div class="eyebrow">Практический опыт</div><h3>Понимать барную стойку изнутри — важно.</h3><p>Материалы создаются с учётом реального темпа смены: документ должен быть понятен бариста, а не только красиво выглядеть на экране.</p></div>
+      <div class="about-copy"><div class="kicker">О специалисте</div><h2 style="font-size:clamp(30px,4vw,43px);line-height:1.13;letter-spacing:-.05em">Опыт работы за стойкой и участия в открытии кофейни</h2><p>Услуги оказывает старший бариста с опытом работы в кофейной сфере около двух лет и участием в запуске кофейни. Практический фокус — рецептуры, организация барной зоны и понятные стандарты для команды.</p>
+        <div class="principles"><div class="principle"><span>●</span><div><b>Без выдуманных результатов</b><span>Портфолио заказов и отзывы будут добавлены только после реальных проектов.</span></div></div><div class="principle"><span>●</span><div><b>Честные ограничения</b><span>Удалённый разбор не заменяет очную настройку оборудования и дегустацию на месте.</span></div></div><div class="principle"><span>●</span><div><b>Под задачу заведения</b><span>Не выдаю один шаблон за готовый стандарт для любой кофейни.</span></div></div></div>
+      </div>
+    </div></section>
+    <section><div class="wrap faq">
+      <div class="section-head"><div class="kicker">Вопросы и ответы</div><h2>Что важно знать заранее</h2><p>Чтобы было понятно, что входит в работу и какие данные понадобятся.</p></div>
+      <div class="faq-list">
+        <details><summary>Можно ли всё сделать удалённо?</summary><p>Да, если вы можете предоставить рецептуры, фотографии, параметры оборудования и другую необходимую информацию. Настройку эспрессо и дегустацию на месте удалённый формат не заменяет.</p></details>
+        <details><summary>Что нужно прислать для техкарты?</summary><p>Состав напитка, используемые ингредиенты, желаемый выход, тип оборудования, фотографии подачи и любые действующие стандарты, если они есть.</p></details>
+        <details><summary>Сколько времени занимает заказ?</summary><p>Ориентир — 3–5 рабочих дней для одной техкарты или инструкции и 2–3 рабочих дня для разбора меню. Срок подтверждается после оценки объёма.</p></details>
+        <details><summary>Можно ли заказать сразу комплект документов?</summary><p>Да. Сначала согласуем список материалов и единый объём работ, затем фиксируем общую стоимость и сроки.</p></details>
+        <details><summary>Гарантируется ли рост продаж или вкуса?</summary><p>Нет. Я готовлю и структурирую рабочие материалы. Результат внедрения зависит от исходных продуктов, оборудования, обучения команды и соблюдения стандартов.</p></details>
+      </div>
+    </div></section>
+    <section class="contact" id="contact"><div class="wrap contact-inner"><div><div class="eyebrow">Следующий шаг</div><h2>Есть задача для вашей кофейни?</h2><p>Опишите, что хотите привести в порядок: рецептуры, работу бариста или меню. До начала работы согласуем состав, сроки и стоимость.</p><p class="contact-note">Публичный канал связи пока не добавлен. Контакты не подменяю выдуманными адресами или аккаунтами.</p></div><a class="button" href="https://github.com/kirice/coffee-service" target="_blank" rel="noopener noreferrer">Открыть страницу проекта <span aria-hidden="true">↗</span></a></div></section>
+  </main>
+  <footer class="footer"><div class="wrap footer-row"><span>© 2026 · Кофейня по стандарту</span><span>Информация и цены актуальны на момент обращения; условия согласуются индивидуально.</span></div></footer>
+</body>
+</html>
